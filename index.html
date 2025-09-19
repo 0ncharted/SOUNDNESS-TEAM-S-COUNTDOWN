@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Soundness Protocol Tester Dashboard: Check group rotations, leaderboard, quiz, and play guides.">
+    <title>Soundness Protocol - Tester Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#countdown-section" class="nav-link"><i class="fas fa-clock"></i> Timer</a>
+            <a href="#leaderboard-section" class="nav-link"><i class="fas fa-trophy"></i> Leaderboard</a>
+            <a href="#quiz-section" class="nav-link"><i class="fas fa-question-circle"></i> Quiz</a>
+            <a href="#guide-section" class="nav-link"><i class="fas fa-book"></i> Guide</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1><i class="fas fa-shield-alt"></i> Soundness Protocol</h1>
+        <p>Welcome to the tester dashboard. Groups rotate every 24 hours at 5 PM UTC for fair play.</p>
+    </header>
+
+    <main>
+        <!-- Section 1: Countdown Timer -->
+        <section id="countdown-section">
+            <h2><i class="fas fa-users"></i> Current Playing Group & Countdown</h2>
+            <div id="current-group">Loading...</div>
+            <div id="countdown-timer">Calculating...</div>
+            <p id="next-group-info">Next group starts in: <span id="time-left"></span></p>
+        </section>
+
+        <!-- Section 2: Leaderboard (Placeholder) -->
+        <section id="leaderboard-section">
+            <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+            <p>Coming soon! Top testers from previous rounds will appear here once the API is live.</p>
+        </section>
+
+        <!-- New Section: Quiz (Placeholder) -->
+        <section id="quiz-section">
+            <h2><i class="fas fa-question-circle"></i> Quiz</h2>
+            <p>Coming soon! Test your knowledge and see how well you rank against other community members.</p>
+        </section>
+
+        <!-- Section 3: Play Guide -->
+        <section id="guide-section">
+            <h2><i class="fas fa-play-circle"></i> How to Play & Store Proofs on Walrus</h2>
+            <div id="guide-content">
+                <h3>Setup and Play</h3>
+                <p>Follow these steps to set up your environment, generate keys, and submit proofs after playing. Ensure you have your 24-word passphrase ready.</p>
+                <ol>
+                    <li><strong>Update System</strong><br>Run the following to update your system:<br>
+                        <div class="code-block">
+                            <pre><code>sudo apt update && sudo apt upgrade -y</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Install Soundness CLI</strong><br>Download and install the Soundness CLI:<br>
+                        <div class="code-block">
+                            <pre><code>curl -sSL https://raw.githubusercontent.com/soundnesslabs/soundness-layer/main/soundnessup/install | bash</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Refresh Shell</strong><br>Apply changes to your environment:<br>
+                        <div class="code-block">
+                            <pre><code>source ~/.bashrc</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Install Rust</strong><br>Install Rust for dependencies:<br>
+                        <div class="code-block">
+                            <pre><code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs/ | sh</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Load Rust Environment</strong><br>Activate Rust tools:<br>
+                        <div class="code-block">
+                            <pre><code>source $HOME/.cargo/env</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Install Soundness Tools</strong><br>Set up the Soundness CLI tools:<br>
+                        <div class="code-block">
+                            <pre><code>soundnessup install</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Generate Key (First Time Only)</strong><br>If new, create a key (skip if you already have one):<br>
+                        <div class="code-block">
+                            <pre><code>soundness-cli generate-key --name my-key</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Import Existing Key</strong><br>Import your key using your 24-word passphrase:<br>
+                        <div class="code-block">
+                            <pre><code>soundness-cli import-key --name my-key --mnemonic "type your 24 passphrase here"</code></pre>
+                            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+                    <li><strong>Set Password</strong><br>Enter a secure password (copy-paste recommended).</li>
+                    <li><strong>Prepare Proof Submission</strong><br>From the victory page, copy the proof command. Replace <code>--key-name=""</code> with <code>--key-name="my-key"</code>.</li>
+                    <li><strong>Submit Proof</strong><br>Paste the modified proof command in your codespace and press enter.</li>
+                    <li><strong>Verify Success</strong><br>Look for a "trx successful" message to confirm submission.</li>
+                </ol>
+                <p><em>Need help? Join our community channels below.</em></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Soundness Protocol. 
+            <a href="https://x.com/SoundnessLabs" target="_blank"><i class="fab fa-twitter"></i> Follow on X</a> | 
+            <a href="https://discord.com/invite/F4cGbdqgw8" target="_blank"><i class="fab fa-discord"></i> Join Discord</a> | 
+            <a href="https://github.com/SoundnessLabs" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </p>
+        <p style="font-size: 0.9em; opacity: 0.8;">Built and managed by <a href="https://x.com/JonahJosemaria" target="_blank">@JonahJosemaria</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function copyCode(button) {
+            const code = button.previousElementSibling.querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+            }).catch(() => {
+                alert('Copy failed. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>

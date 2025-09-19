@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=DSEG7-Classic&display=swap');
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.navbar {
+    background: rgba(0, 123, 255, 0.9);
+    padding: 0.5rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+header {
+    background-color: #007bff;
+    color: white;
+    text-align: center;
+    padding: 2.5rem 1rem; /* More padding */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+main {
+    max-width: 800px;
+    margin: 3rem auto; /* More top margin */
+    padding: 0 1.5rem; /* Wider padding */
+}
+
+section {
+    background: linear-gradient(135deg, #2c2c2c, #1a1a1a);
+    margin-bottom: 3rem; /* More space between sections */
+    padding: 2rem; /* More internal padding */
+    border-radius: 12px; /* Softer corners */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3); /* Deeper shadow */
+    position: relative;
+}
+
+h2 {
+    color: #00b7eb;
+    border-bottom: 2px solid #00b7eb;
+    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0;
+}
+
+h3 {
+    color: #00b7eb;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#current-group {
+    font-size: 1.5em;
+    font-weight: 600;
+    color: #28a745;
+    margin-bottom: 1rem;
+}
+
+#countdown-timer {
+    font-size: 2.5em;
+    font-family: 'DSEG7-Classic', monospace;
+    color: #ffff00;
+    text-align: center;
+    background: #000000;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid #ff0000;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    letter-spacing: 0.1em; /* Tighter for segments */
+    text-shadow: 0 0 10px rgba(255, 255, 0, 0.5); /* Yellow glow */
+}
+
+#countdown-timer .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    background: linear-gradient(to right, #28a745, #20c997);
+    transition: width 1s linear;
+}
+
+#next-group-info {
+    font-style: italic;
+    text-align: center;
+    color: #e0e0e0;
+    margin-top: 1rem;
+}
+
+ol {
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 1rem;
+}
+
+/* Code Block Styles */
+.code-block {
+    position: relative;
+    margin: 0.5rem 0;
+    background: #3a3a3a;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 0.5rem;
+    overflow-x: auto;
+}
+
+.code-block code {
+    font-family: 'DSEG7-Classic', monospace;
+    color: #ffff00;
+    background: none;
+    padding: 0;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background 0.3s;
+    z-index: 1;
+}
+
+.copy-btn:hover {
+    background: #0056b3;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #007bff;
+    color: white;
+    margin-top: 3rem;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .nav-container { flex-direction: column; gap: 0.5rem; }
+    header h1 { font-size: 2em; flex-direction: column; }
+    #countdown-timer { font-size: 1.8em; letter-spacing: 0.05em; }
+    section { padding: 1.5rem; margin-bottom: 2rem; }
+    .code-block { font-size: 0.9em; }
+}
